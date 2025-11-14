@@ -57,3 +57,19 @@ node index.js
 ```
 
 You should see the output: `Hello!`
+
+## Configuration
+
+TypeScript projects can be configured using a `tsconfig.json` file. Run the following command in your project directory:
+
+```bash
+tsc --init
+```
+
+This creates a `tsconfig.json` file with default settings. This file specifies the root files and compiler options required to compile the project. Take a look at the generated `tsconfig.json` file as an example.
+
+Run this command to compile the entire project based on the configuration:
+
+```bash
+tsc
+```
