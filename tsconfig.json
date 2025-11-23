@@ -11,6 +11,8 @@
     "target": "esnext",
     "types": [],
 
+    "experimentalDecorators": true,
+
     // Stricter Typechecking Options
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": true,
