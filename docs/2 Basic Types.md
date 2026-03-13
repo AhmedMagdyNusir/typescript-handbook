@@ -7,7 +7,7 @@ let age: number = 5;
 let color: string = "Blue";
 let isDone: boolean = false;
 let array: number[] = [1, 2, 3];
-let tuple: [string, number] = ["Hello", 10];
+let tuple: [string, number] = ["Hello", 10]; // Fixed number of elements
 let union: number | string = "Hello"; // Can be either number or string
 let notSure: any = 10; // It can be changed to any other type
 ```
@@ -50,7 +50,7 @@ enum Size {
 
 const mySize: Size = Size.M;
 
-console.log(`My size is: ${mySize}`);
+console.log(`My size is: ${mySize}`); // My size is: Medium
 ```
 
 ## Functions in TypeScript
