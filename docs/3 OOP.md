@@ -1,5 +1,7 @@
 # OOP in TypeScript
 
+Object-Oriented Programming (OOP) organizes code around objects that combine data and behavior. TypeScript supports OOP through classes, which define properties and methods. The following example shows a simple class with typed properties, a constructor, and methods:
+
 ```typescript
 class Account {
   // We define properties with their types
@@ -14,7 +16,7 @@ class Account {
     this.balance = balance;
   }
 
-  public deposite(amount: number): void {
+  public deposit(amount: number): void {
     this.balance += amount;
   }
 
@@ -23,11 +25,9 @@ class Account {
   }
 }
 
-// -----
-
 const aliAccount = new Account(1, "Ali", 0);
 
-aliAccount.deposite(1000);
+aliAccount.deposit(1000);
 
 console.log(aliAccount.name); // Output: Ali
 
@@ -40,7 +40,7 @@ console.log(aliAccount instanceof Account); // Output: true
 
 ## Encapsulation
 
-Encapsulation is the practice of **restricting direct access to an object's internal data** and exposing controlled access through methods. This allows to add a layer of validation or other logic if needed. The `balance` property and its method `getBalance` in the previous class is an example for that. In TypeScript, this is done using access modifiers.
+Encapsulation is the practice of **restricting direct access to an object's internal data** and exposing controlled access through methods. This allows you to add validation or other logic if needed. The `balance` property and the `getBalance` method in the previous class are an example. In TypeScript, this is done using access modifiers.
 
 ### Access Modifiers
 
@@ -50,18 +50,19 @@ Encapsulation is the practice of **restricting direct access to an object's inte
 
 The `readonly` modifier makes a property immutable after its initial assignment. It can only be assigned a value during declaration or within the constructor of the class.
 
-## Parameter Properties Syntax
+### Parameter Properties Syntax
+
+You can define and initialize properties directly in the constructor using parameter properties:
 
 ```typescript
 class Account {
-  // We define and initialize properties directly in the constructor
   constructor(
     public readonly id: number,
     public name: string,
-    private balance: number
+    private balance: number,
   ) {}
 
-  public deposite(amount: number): void {
+  public deposit(amount: number): void {
     this.balance += amount;
   }
 
@@ -71,28 +72,26 @@ class Account {
 }
 ```
 
-But in case of optional properties, you need to define them first and then initialize them in the constructor:
+For optional properties, define them as class properties first and then initialize them in the constructor:
 
 ```typescript
 class Account {
-  // Optional property
   public classification?: string;
 
-  // We define and initialize properties directly in the constructor
   constructor(
     public readonly id: number,
     public name: string,
     private balance: number,
-    classification?: string
+    classification?: string,
   ) {
     if (classification) this.classification = classification;
   }
 }
 ```
 
-## Static Members
+### Static Members
 
-Static members are members that are accessed directly on the class itself, not on an instance of the class.
+Static members are accessed on the class itself, not on an instance.
 
 ```typescript
 class Account {
@@ -101,7 +100,7 @@ class Account {
   constructor(
     public readonly id: number,
     public name: string,
-    private balance: number
+    private balance: number,
   ) {
     Account.accountCount++;
   }
@@ -120,11 +119,14 @@ console.log(Account.getAccountCount()); // Output: 3
 
 ## Inheritance
 
-Inheritance is a way to create a class as a specialized version of one or more classes (called base classes).
+Inheritance lets you create a class as a specialized version of another class (the base class). Use the `extends` keyword to inherit from a base class.
 
 ```typescript
 class Employee {
-  constructor(public name: string, public age: number) {}
+  constructor(
+    public name: string,
+    public age: number,
+  ) {}
 
   public work(): void {
     console.log(`${this.name} is working.`);
@@ -134,7 +136,11 @@ class Employee {
 // We can inherit from Employee class using `extends` keyword
 
 class Manager extends Employee {
-  constructor(name: string, age: number, public permissions: string) {
+  constructor(
+    name: string,
+    age: number,
+    public permissions: string,
+  ) {
     super(name, age); // `super()` calls the parent constructor
     this.permissions = permissions;
   }
@@ -147,16 +153,16 @@ class Manager extends Employee {
 const manager = new Manager("Ali", 38, "A");
 ```
 
-**Important**
+### Constructor Parameters in Child Classes
 
-Notice the following in the constructor of the child class `Manger`:
+In the constructor of the child class (e.g. `Manager`):
 
-- Properties `name` and `age` are normal parameters
-- Property `permissions` is new property and should be defined with an access modifier (public, private, protected)
+- Parameters that belong to the parent (such as `name` and `age`) are normal parameters.
+- New properties (such as `permissions`) must be declared with an access modifier (`public`, `private`, or `protected`).
 
 ### Inherited Constructor
 
-If you didn't specify a constructor for the child class, it will inherit the same constructor from the parent with same properties.
+If you do not define a constructor in the child class, it inherits the parent's constructor and the same parameters.
 
 ```typescript
 class Manager extends Employee {
@@ -170,7 +176,7 @@ const manager = new Manager("Ali", 38);
 
 ## Polymorphism
 
-Polymorphism is the ability to treat objects of different types in a similar way.
+Polymorphism is the ability to treat objects of different types in a similar way. In practice, a child class can override a parent method so that the same method name behaves differently depending on the type.
 
 ```typescript
 class Animal {
@@ -197,9 +203,7 @@ myDog.makeSound(); // Woof Woof
 
 ## Abstraction
 
-Abstraction means **hiding unnecessary implementation details and exposing only the essential interface**.
-It focuses on _what_ an object does, not _how_ it does it.
-This can be achieved using classes, interfaces, methods, or even modules—it's a general programming concept.
+Abstraction means **hiding unnecessary implementation details and exposing only the essential interface**. It focuses on _what_ an object does, not _how_ it does it. You can apply it using classes, interfaces, methods, or modules—it is a general programming concept.
 
 ### Abstract Classes and Methods
 
@@ -215,9 +219,9 @@ abstract class Payment {
 
 // const payment = new Payment(); // We cannot create an instance of an abstract class
 
-// abstract methods can be defined only in abstract classes
-// abstract methods do not have a body/implementation in the abstract class
-// abstract methods must be overrided and implemented in the child classes
+// Abstract methods can be defined only in abstract classes
+// Abstract methods do not have a body/implementation in the abstract class
+// Abstract methods must be overrided and implemented in the child classes
 
 class PaymentWithUSD extends Payment {
   public override pay() {
@@ -237,20 +241,13 @@ class PaymentWithEuro extends Payment {
 - **Abstraction (concept):** A high-level idea used to simplify complexity by exposing only what is needed.
 - **`abstract` classes/methods (feature):** A specific OOP tool in TypeScript that _forces_ subclasses to implement certain behaviors.
 
-The `abstract` keyword **helps apply the concept of abstraction**, but it is **not the concept itself**.
-Abstraction exists in any programming paradigm, while `abstract` classes are just one mechanism provided by OOP languages.
+The `abstract` keyword **helps apply the concept of abstraction**, but it is **not the concept itself**. Abstraction exists in any programming paradigm, while `abstract` classes are one mechanism provided by OOP languages.
 
-Here’s a clean, complete **Interfaces** section formatted exactly like the rest of your document:
+### Interfaces
 
----
+Interfaces in TypeScript define the **shape or structure** of an object. They describe **what properties and methods a class or object should have**—without providing any implementation. Interfaces are purely **type-level constructs**; they disappear at runtime and exist only for type checking.
 
-## Interfaces
-
-Interfaces in TypeScript define the **shape or structure** of an object. They describe **what properties and methods a class or object should have**—without providing any implementation.
-
-Interfaces are purely **type-level constructs**. They disappear at runtime and exist only during development for type checking.
-
-### Basic Interface Example
+#### Basic Interface Example
 
 ```typescript
 interface Vehicle {
@@ -269,7 +266,7 @@ const car = new Car("Toyota");
 car.move();
 ```
 
-### Multiple Interfaces
+#### Multiple Interfaces Example
 
 A class can implement **multiple** interfaces (unlike class inheritance, which allows only one parent).
 
@@ -293,9 +290,9 @@ class FlyingCar implements Drivable, Flyable {
 }
 ```
 
-### Interfaces Extending Other Interfaces
+#### Interfaces Extending Other Interfaces
 
-Interfaces can **inherit from each other**, allowing you to build more complex structures from smaller interfaces.
+Interfaces can extend other interfaces, so you can build more complex shapes from smaller ones.
 
 ```typescript
 interface Person {
@@ -307,46 +304,30 @@ interface Employee extends Person {
 }
 
 class Manager implements Employee {
-  constructor(public name: string, public salary: number) {}
+  constructor(
+    public name: string,
+    public salary: number,
+  ) {}
 }
 ```
 
-**Important:**
+**Important:** Interfaces can extend other interfaces. Classes cannot extend interfaces; they **implement** them.
 
-- **Interfaces can extend other interfaces.**
-- **Classes cannot extend interfaces**, they can only **implement** them.
+### Interfaces vs. Abstract Classes
 
-## Interfaces vs. Abstract Classes
+Interfaces and abstract classes are similar in some ways but serve different purposes.
 
-Interfaces and abstract classes seem similar, but they serve different purposes.
-
-### 1. Nature
+#### 1. Nature
 
 - **Interface** → Only a **contract/shape**. No implementation. Exists only at compile time.
-- **Abstract class** → A real class with actual code + abstract methods.
+- **Abstract class** → A real class with actual code and abstract methods.
 
-### 2. Implementation
+#### 2. Implementation
 
 - A class can **implement multiple interfaces**.
 - A class can **extend only one abstract class**.
 
-### 3. Members
+#### 3. Members
 
-- Interfaces can define:
-
-  - properties
-  - method signatures
-
-- Interfaces cannot contain:
-
-  - constructors
-  - actual method bodies
-  - access modifiers (except `readonly`)
-
-- Abstract classes can define:
-
-  - constructors
-  - implemented methods
-  - unimplemented abstract methods
-  - access modifiers (`private`, `protected`, `public`)
-  - fields with initial values
+- Interfaces can define properties and method signatures. They cannot contain constructors, method bodies, or access modifiers (except `readonly`).
+- Abstract classes can define constructors, implemented methods, abstract methods, access modifiers (`private`, `protected`, `public`), and fields with initial values.
