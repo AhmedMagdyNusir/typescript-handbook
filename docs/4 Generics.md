@@ -1,15 +1,13 @@
-# Generics
+# Generics in TypeScript
 
-Generics allow you to create **reusable**, **type-safe**, and **flexible** components.
-They let you write code that works with **multiple types**, while still preserving strict type checking.
-
-Generics are written using **type parameters** like `<T>`, which act as placeholders for actual types.
+**What are Generics?**
+Generics allow you to create **reusable**, **type-safe**, and **flexible** components. They let you write code that works with **multiple types** while still preserving strict type checking. Generics use type parameters like `<T>` as placeholders for actual types.
 
 ## Generic Functions
 
-A generic function lets you pass a **type** as a parameter so the function works with different data types while keeping type safety.
+A generic function lets you pass a type as a parameter so the function works with different data types while keeping type safety.
 
-### Example: Identity Function
+### Example: Generic Identity Function
 
 ```typescript
 function identity<T>(value: T): T {
@@ -22,8 +20,7 @@ const s = identity("Hello"); // T = string (inferred)
 
 ## Generic Classes
 
-Generic classes work the same way as generic functions.
-They allow the class to operate on different types while keeping type safety.
+Generic classes work the same way as generic functions. They allow the class to operate on different types while keeping type safety.
 
 ### Example: Generic Storage Class
 
@@ -46,7 +43,7 @@ const stringBox = new Box<string>("Hello");
 
 ## Generic Interfaces
 
-You can also use generics inside interfaces:
+Interfaces can also use generics to define flexible shapes.
 
 ```typescript
 interface ApiResponse<T> {
@@ -58,21 +55,23 @@ const userResponse: ApiResponse<{ id: number; name: string }> = {
   data: { id: 1, name: "Ali" },
   success: true,
 };
+```
 
-// Another example
+Here is another example that uses a generic interface with a custom type:
 
-interface product<T> {
+```typescript
+interface Product<T> {
   item: T;
   price: number;
 }
 
-type Book {
+type Book = {
   title: string;
   author: string;
   pages: number;
-}
+};
 
-const bookProduct: product<Book> = {
+const bookProduct: Product<Book> = {
   item: {
     title: "TypeScript Handbook",
     author: "John Doe",
@@ -84,10 +83,7 @@ const bookProduct: product<Book> = {
 
 ## Generic Constraints
 
-Sometimes you want a generic type to accept **only specific types**.
-You can restrict a generic type parameter using the `extends` keyword.
-
-Generic constraints ensure that the passed type **matches certain rules**, improving type safety and preventing invalid usage.
+Sometimes you want a generic type to accept only specific types. You can restrict a generic type parameter using the `extends` keyword. Constraints ensure that the passed type matches certain rules, improving type safety and preventing invalid usage.
 
 ### Example: Restricting to Primitive Types
 
@@ -98,10 +94,10 @@ function echo<T extends string | number>(value: T): T {
 
 echo("Hello"); // Works
 echo(123); // Works
-// echo(true); // ❌ Error: boolean is not allowed
+// echo(true); // Error: boolean is not allowed
 ```
 
-### Example: Restricting to Types With `length`
+### Example: Restricting to Types with Length
 
 ```typescript
 function getLength<T extends { length: number }>(item: T): number {
@@ -110,7 +106,7 @@ function getLength<T extends { length: number }>(item: T): number {
 
 getLength("Ali"); // Works (string has length)
 getLength([1, 2, 3]); // Works (array has length)
-// getLength(123);       // ❌ Error: number has no length property
+// getLength(123); // Error: number has no length property
 ```
 
 ### Example: Restricting to a Specific Interface
@@ -125,5 +121,5 @@ function printId<T extends Identifiable>(obj: T): void {
 }
 
 printId({ id: 10, name: "Ali" }); // Works
-// printId({ name: "Ali" });      // ❌ Error: missing id
+// printId({ name: "Ali" }); // Error: missing id
 ```
