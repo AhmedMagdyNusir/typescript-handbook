@@ -1,22 +1,35 @@
-tsconfig.json
+# Decorators in TypeScript
+
+**What are Decorators?**
+Decorators are a special kind of declaration that can be attached to classes, methods, properties, or parameters. They provide a way to add metadata or modify behavior using a declarative syntax. Decorators are an experimental feature and must be enabled in your TypeScript configuration. They execute at class definition time, not when instances are created.
+
+## Enabling Decorators
+
+To use decorators, enable the `experimentalDecorators` option in your `tsconfig.json`:
 
 ```json
-"experimentalDecorators": true,
+{
+  "compilerOptions": {
+    "experimentalDecorators": true
+  }
+}
 ```
 
-Class decorator
+## Class Decorators
 
-```ts
-// A simple class decorator named 'Controller'. Its parameter should be of type 'Function'.
+A class decorator is applied to a class constructor. It receives the constructor function as its parameter and can modify the class or add properties to its prototype.
+
+```typescript
 function Controller(constructor: Function) {
-  // Decorator logic can be added here
   console.log(`Controller decorator applied to: ${constructor.name}`);
   // We can add properties and methods to the class prototype
   constructor.prototype.isController = true;
   constructor.prototype.endpoint = "/api/auth";
   constructor.prototype.login = () => console.log("Logging in...");
 }
+```
 
+```typescript
 @Controller
 class Auth {}
 
@@ -32,9 +45,11 @@ console.log(authInstance.endpoint); // '/api/auth'
 authInstance.login(); // 'Logging in...'
 ```
 
-Decorator factory that accepts parameters
+## Decorator Factories
 
-```ts
+A decorator factory is a function that returns a decorator. This allows you to pass parameters to customize the decorator's behavior.
+
+```typescript
 function Controller(endpoint: string) {
   return function (constructor: Function) {
     console.log(`Controller decorator applied to: ${constructor.name}`);
@@ -44,7 +59,9 @@ function Controller(endpoint: string) {
     };
   };
 }
+```
 
+```typescript
 @Controller("/api/auth")
 class Auth {}
 
@@ -61,20 +78,25 @@ console.log(authInstance.getEndpoint()); // '/api/auth'
 console.log(booksInstance.getEndpoint()); // '/api/books'
 ```
 
-Decorator Composition
+## Decorator Composition
 
-```ts
+You can apply multiple decorators to a single target. They are evaluated in a bottom-up order, meaning the decorator closest to the target runs first.
+
+```typescript
 function First() {
   return function (constructor: Function) {
     console.log("First decorator executed");
   };
 }
+
 function Second() {
   return function (constructor: Function) {
     console.log("Second decorator executed");
   };
 }
+```
 
+```typescript
 @First()
 @Second()
 class Sample {}
@@ -86,21 +108,20 @@ class Sample {}
 // Decorators are applied in a bottom-up manner.
 ```
 
-Method Decorator
+## Method Decorators
 
-```ts
-// First parameter should be of type 'Object' (the prototype of the class)
-// Second parameter should be of type 'string' (the name of the method)
-// Third parameter should be of type 'PropertyDescriptor' (the property descriptor of the method)
+A method decorator is applied to a method. It receives three parameters: the class prototype, the method name, and the property descriptor. You can use the descriptor to modify the method's behavior.
+
+```typescript
 function Logger(
   classPrototype: Object,
   methodName: string,
-  descriptor: PropertyDescriptor
+  descriptor: PropertyDescriptor,
 ) {
   console.log({
-    classPrototype, // { constructor: [class Sample], greet: [Function: greet] }
-    methodName, // 'greet'
-    descriptor, // { value: [Function: greet], writable: true, enumerable: false, configurable: true }
+    classPrototype, // i.e. { constructor: [class Sample], greet: [Function: greet] }
+    methodName, // i.e. 'greet'
+    descriptor, // i.e. { value: [Function: greet], writable: true, enumerable: false, configurable: true }
   });
 
   // We can modify the method behavior here
@@ -110,7 +131,9 @@ function Logger(
     originalMethod.apply(this);
   };
 }
+```
 
+```typescript
 class Sample {
   @Logger
   greet() {
@@ -120,20 +143,23 @@ class Sample {
 
 const sampleInstance = new Sample();
 sampleInstance.greet();
+
 // Output:
 // Method greet is called
 // Hello, World!
 ```
 
-Property Decorator
+## Property Decorators
 
-```ts
-// First parameter should be of type 'Object' (the prototype of the class)
+A property decorator is applied to a property. It receives the class prototype and the property name. Property decorators cannot modify property values or behavior directly; they are primarily used for metadata or side effects during class definition.
 
+```typescript
 function Logger(classPrototype: Object, propertyName: string) {
   console.log({ classPrototype, propertyName });
 }
+```
 
+```typescript
 class Sample {
   @Logger
   name: string;
@@ -143,27 +169,24 @@ class Sample {
 }
 
 // Output during class definition:
-// {
-//   classPrototype: { constructor: [class Sample] },
-//   propertyName: 'name'
-// }
+// { classPrototype: { constructor: [class Sample] }, propertyName: 'name' }
 
 // Property decorators cannot modify property values or behavior directly.
 // They are primarily used for metadata or side effects during class definition.
 ```
 
-Parameter Decorator
+## Parameter Decorators
 
-```ts
-// First parameter should be of type 'Object' (the prototype of the class)
-// Second parameter should be of type 'string' (the name of the method)
-// Third parameter should be of type 'number' (the index of the parameter in the method's parameter list)
+A parameter decorator is applied to a method parameter. It receives three parameters: the class prototype, the method name, and the index of the parameter in the method's parameter list.
+
+```typescript
 function Http(
   classPrototype: Object,
   methodName: string,
-  parameterIndex: number
+  parameterIndex: number,
 ) {
   console.log({ classPrototype, methodName, parameterIndex });
+
   switch (parameterIndex) {
     case 0:
       console.log("This is the request object");
@@ -173,10 +196,14 @@ function Http(
       break;
   }
 }
+```
 
+```typescript
 class MyController {
   getData(@Http req: Object, res: Object) {
     console.log(req, res);
   }
 }
 ```
+
+**Note:** Parameter decorators are often used together with method decorators to access the metadata about which parameters were decorated.
